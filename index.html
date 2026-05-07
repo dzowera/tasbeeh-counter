@@ -1,0 +1,112 @@
+<html>
+  <body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/jsx">
+      function Title() {
+        return <h1>Tasbeeh Counter</h1>;
+      }
+
+      function ProgressBar({ handleProgress }) {
+        return (
+          <div
+            style={{
+              width: "100%",
+              backgroundColor: "#e0e0e0",
+              height: "20px",
+              borderRadius: "10px",
+            }}
+          >
+            <div
+              style={{
+                width: `${handleProgress()}%`,
+                backgroundColor: "#76c7c0",
+                height: "100%",
+                borderRadius: "10px",
+              }}
+            ></div>
+          </div>
+        );
+      }
+
+      function SelectDhikr() {
+        return (
+          <div>
+            <h2>Select Dhikr</h2>
+            <select name="dhikr" id="dhikr">
+              <option value="">Select an option</option>
+              <option value="subhanallah">Subhanallah</option>
+              <option value="alhamdulillah">Alhamdulillah</option>
+              <option value="allahuakbar">Allahu Akbar</option>
+            </select>
+          </div>
+        );
+      }
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+        const handleClick = () => {
+          if (count < 33) setCount(count + 1);
+        };
+        const handleReset = () => setCount(0);
+        const handleProgress = () => Math.min((count / 33) * 100, 100);
+
+        return (
+          <div
+            style={{
+              maxWidth: "500px", // keeps content narrow
+              margin: "50px auto", // centers horizontally
+              padding: "20px", // adds breathing room
+              textAlign: "center",
+              backgroundColor: "#fafafa",
+              borderRadius: "12px",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.1)", // subtle card look
+            }}
+          >
+            <Title />
+            <ProgressBar handleProgress={handleProgress} />
+            <SelectDhikr />
+            <h2>{count}</h2>
+            <button
+              onClick={handleClick}
+              style={{
+                marginRight: "10px",
+                padding: "10px 20px",
+                fontSize: "16px",
+                borderRadius: "8px",
+                border: "none",
+                backgroundColor: "#76c7c0",
+                color: "white",
+                cursor: "pointer",
+              }}
+            >
+              Count
+            </button>
+            <button
+              onClick={handleReset}
+              style={{
+                padding: "10px 20px",
+                fontSize: "16px",
+                borderRadius: "8px",
+                border: "none",
+                backgroundColor: "#e57373",
+                color: "white",
+                cursor: "pointer",
+              }}
+            >
+              Reset
+            </button>
+          </div>
+        );
+      }
+
+      const rootElement = document.getElementById("app");
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
